@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6f1" />
+    <meta name="description" content="A procedural field of glowing spheres transitioning from wireframe to material." />
+    <title>Matter / Procedural Sphere Field</title>
+    <script type="module" crossorigin src="./assets/main-vsT1pqD_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shaders-PW1iWrVs.js">
+    <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CNAV6-Tz.js">
+    <link rel="modulepreload" crossorigin href="./assets/transition-DBJ0IUE8.js">
+    <link rel="stylesheet" crossorigin href="./assets/UnrealBloomPass-CYeFgGDV.css">
+    <link rel="stylesheet" crossorigin href="./assets/transition-Cg99MLPD.css">
+  </head>
+  <body>
+    <main id="app">
+      <div class="stage" aria-label="Interactive procedural glowing sphere field"></div>
+
+      <header class="masthead">
+        <a class="wordmark" href="/single.html" aria-label="Open the preserved single sphere experiment">
+          <span class="wordmark-dot" aria-hidden="true"></span>
+          <span>R3DC</span>
+        </a>
+        <a class="edition edition-link" href="/single.html">SINGLE SPHERE&nbsp;&nbsp;↗</a>
+      </header>
+
+      <section class="intro" aria-label="Experiment description">
+        <p class="eyebrow">PROCEDURAL / FIELD</p>
+        <h1>Structures made<br />of matter.</h1>
+        <p class="lede">Spheres sampled across the vertices of geometric forms, moving as one field.</p>
+      </section>
+
+      <aside class="parameter-panel" aria-label="Arrangement parameters">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">FIELD PARAMETERS</p>
+            <h2>Arrangement</h2>
+          </div>
+          <div class="panel-actions">
+            <output class="sphere-count">14 SPHERES</output>
+            <button class="copy-parameters-button" type="button" aria-label="Copy all parameters as JSON" aria-live="polite">COPY JSON</button>
+          </div>
+        </div>
+
+        <div class="panel-tabs" role="tablist" aria-label="Parameter categories">
+          <button class="panel-tab is-active" type="button" role="tab" aria-selected="true" data-tab="field">FIELD</button>
+          <button class="panel-tab" type="button" role="tab" aria-selected="false" data-tab="effects">TRANSITION</button>
+          <button class="panel-tab" type="button" role="tab" aria-selected="false" data-tab="material">MATERIAL</button>
+        </div>
+
+        <div class="panel-view" data-view="field">
+
+        <label class="select-field quality-field">
+          <span>QUALITY</span>
+          <select name="quality">
+            <option value="auto">Auto</option>
+            <option value="high">High</option>
+            <option value="balanced">Balanced</option>
+            <option value="performance">Performance</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span>GEOMETRY</span>
+          <select name="arrangement">
+            <option value="lattice">Cubic lattice</option>
+            <option value="cube">Cube vertices</option>
+            <option value="cubeFaces" selected>Cube + face centers</option>
+            <option value="cubeEdges">Cube + edge centers</option>
+            <option value="tetrahedron">Tetrahedron</option>
+            <option value="octahedron">Octahedron</option>
+            <option value="stellatedOctahedron">Stellated octahedron</option>
+            <option value="icosahedron">Icosahedron</option>
+            <option value="icosaCore">Icosahedron + core</option>
+            <option value="fibonacci">Spherical shell</option>
+            <option value="torus">Torus field</option>
+          </select>
+        </label>
+
+        <div class="parameter-grid">
+          <label class="parameter-row">
+            <span class="parameter-name">DENSITY</span>
+            <input name="density" type="range" min="2" max="5" step="1" value="3" />
+            <output>3</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">SPHERE SIZE</span>
+            <input name="sphereSize" type="range" min="0.18" max="0.64" step="0.01" value="0.43" />
+            <output>0.43</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">SPACING</span>
+            <input name="spacing" type="range" min="-2.5" max="2.5" step="0.01" value="0.49" />
+            <output>0.49</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">OBJECT SCALE</span>
+            <input name="objectScale" type="range" min="0.35" max="2.2" step="0.01" value="1" />
+            <output>1.00</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">SIDE SPHERES</span>
+            <input name="satelliteSize" type="range" min="0.08" max="0.34" step="0.01" value="0.16" />
+            <output>0.16</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">JITTER</span>
+            <input name="jitter" type="range" min="0" max="0.35" step="0.01" value="0" />
+            <output>0.00</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">WAVE SPREAD</span>
+            <input name="cascade" type="range" min="0" max="1" step="0.01" value="0.56" />
+            <output>0.56</output>
+          </label>
+          <label class="parameter-row">
+            <span class="parameter-name">ROTATION</span>
+            <input name="rotation" type="range" min="0" max="0.3" step="0.01" value="0.09" />
+            <output>0.09</output>
+          </label>
+        </div>
+
+        <button class="randomize-button" type="button"><span>RANDOMIZE FIELD</span><span>↻</span></button>
+        </div>
+
+        <div class="panel-view" data-view="effects" hidden>
+          <label class="select-field">
+            <span>SCOPE</span>
+            <select name="transitionScope">
+              <option value="individual">Each sphere</option>
+              <option value="whole" selected>Whole field</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span>REVEAL MODE</span>
+            <select name="transitionMode">
+              <option value="noise">Noise dissolve</option>
+              <option value="vertical">Vertical wave</option>
+              <option value="radial" selected>Radial pulse</option>
+              <option value="helix">Helix scan</option>
+              <option value="cellular">Cellular burn</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span>EDGE STYLE</span>
+            <select name="edgeStyle">
+              <option value="plasma">Layered plasma</option>
+              <option value="electric">Electric fracture</option>
+              <option value="chromatic">Chromatic split</option>
+              <option value="clean" selected>Clean glow</option>
+            </select>
+          </label>
+
+          <div class="parameter-grid effect-parameters">
+            <label class="parameter-row">
+              <span class="parameter-name">SOFTNESS</span>
+              <input name="softness" type="range" min="0.005" max="0.12" step="0.001" value="0.066" />
+              <output>0.066</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">FREQUENCY</span>
+              <input name="waveFrequency" type="range" min="1" max="18" step="0.1" value="13.3" />
+              <output>13.3</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">AMPLITUDE</span>
+              <input name="waveAmplitude" type="range" min="0" max="0.28" step="0.005" value="0.165" />
+              <output>0.165</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">NOISE SCALE</span>
+              <input name="noiseScale" type="range" min="0.5" max="10" step="0.1" value="1.8" />
+              <output>1.8</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">BAND COUNT</span>
+              <input name="bandCount" type="range" min="1" max="8" step="1" value="3" />
+              <output>3</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">EDGE WIDTH</span>
+              <input name="edgeWidth" type="range" min="0.008" max="0.15" step="0.002" value="0.088" />
+              <output>0.088</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">EDGE POWER</span>
+              <input name="edgeIntensity" type="range" min="0.2" max="3.2" step="0.05" value="0.85" />
+              <output>0.85</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">DISTORTION</span>
+              <input name="distortion" type="range" min="0" max="0.35" step="0.005" value="0.045" />
+              <output>0.045</output>
+            </label>
+          </div>
+
+          <div class="color-grid">
+            <label class="color-field"><span>EDGE A</span><input name="edgeColor" type="color" value="#76ff42" /></label>
+            <label class="color-field"><span>EDGE B</span><input name="edgeColor2" type="color" value="#13d8ff" /></label>
+          </div>
+        </div>
+
+        <div class="panel-view" data-view="material" hidden>
+          <div class="parameter-grid material-parameters">
+            <label class="parameter-row">
+              <span class="parameter-name">CENTER POWER</span>
+              <input name="centerGlowStrength" type="range" min="0" max="2.5" step="0.01" value="1.91" />
+              <output>1.91</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">GLOW REACH</span>
+              <input name="centerRadius" type="range" min="0.12" max="2" step="0.01" value="1.62" />
+              <output>1.62</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">DEPTH POWER</span>
+              <input name="depthContrast" type="range" min="0" max="2" step="0.01" value="0.82" />
+              <output>0.82</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">DEPTH RANGE</span>
+              <input name="depthRange" type="range" min="0.12" max="1.8" step="0.01" value="0.80" />
+              <output>0.80</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">FROST</span>
+              <input name="frostStrength" type="range" min="0" max="1.8" step="0.01" value="0.76" />
+              <output>0.76</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">LOWER SHADE</span>
+              <input name="hemisphereStrength" type="range" min="0" max="2" step="0.01" value="1" />
+              <output>1.00</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">INNER GLOW</span>
+              <input name="glowStrength" type="range" min="0" max="1.8" step="0.01" value="0.72" />
+              <output>0.72</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">HIGHLIGHT</span>
+              <input name="highlightStrength" type="range" min="0" max="2" step="0.01" value="0.12" />
+              <output>0.12</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">RIM</span>
+              <input name="rimStrength" type="range" min="0" max="1.5" step="0.01" value="0.46" />
+              <output>0.46</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">GRAIN</span>
+              <input name="grainStrength" type="range" min="0" max="0.06" step="0.001" value="0.014" />
+              <output>0.014</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">LIGHT SPILL</span>
+              <input name="lightSpillStrength" type="range" min="0" max="3" step="0.01" value="2.45" />
+              <output>2.45</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">SPILL RANGE</span>
+              <input name="spillRange" type="range" min="0.08" max="2.5" step="0.01" value="1" />
+              <output>1.00</output>
+            </label>
+            <label class="parameter-row">
+              <span class="parameter-name">SPILL FOCUS</span>
+              <input name="spillFocus" type="range" min="0.4" max="8" step="0.1" value="2.7" />
+              <output>2.70</output>
+            </label>
+          </div>
+
+          <div class="color-grid material-colors">
+            <label class="color-field"><span>BODY</span><input name="mintColor" type="color" value="#a8d6b6" /></label>
+            <label class="color-field"><span>FROST</span><input name="paleColor" type="color" value="#deebe1" /></label>
+            <label class="color-field"><span>FRONT</span><input name="emeraldColor" type="color" value="#04783f" /></label>
+            <label class="color-field"><span>CORE</span><input name="limeColor" type="color" value="#68ff31" /></label>
+          </div>
+        </div>
+      </aside>
+
+      <section class="controls" aria-label="Animation controls">
+        <button class="play-button" type="button" aria-label="Pause transition">
+          <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 3.25h2v9.5h-2zM9.5 3.25h2v9.5h-2z" />
+          </svg>
+          <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m5 3 8 5-8 5z" />
+          </svg>
+        </button>
+        <span class="state-label">WIREFRAME</span>
+        <label class="scrubber">
+          <span class="sr-only">Transition progress</span>
+          <input type="range" min="0" max="1" step="0.001" value="0" />
+          <span class="track" aria-hidden="true"><span class="track-fill"></span><span class="thumb"></span></span>
+        </label>
+        <span class="state-label state-label-end">MATERIAL</span>
+        <output class="progress-output" aria-live="polite">000</output>
+        <button class="reset-button" type="button">RESET</button>
+      </section>
+
+      <div class="fallback" role="alert" hidden>
+        <p>WebGL is unavailable.</p>
+        <span>This experiment needs a browser with hardware-accelerated graphics.</span>
+      </div>
+    </main>
+  </body>
+</html>

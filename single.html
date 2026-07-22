@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6f1" />
+    <meta name="description" content="A glowing sphere transitioning from wireframe to material." />
+    <title>Matter / Glowing Sphere</title>
+    <script type="module" crossorigin src="./assets/single-CdICJ9EK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shaders-PW1iWrVs.js">
+    <link rel="modulepreload" crossorigin href="./assets/UnrealBloomPass-CNAV6-Tz.js">
+    <link rel="stylesheet" crossorigin href="./assets/UnrealBloomPass-CYeFgGDV.css">
+  </head>
+  <body>
+    <main id="app">
+      <div class="stage" aria-label="Interactive glowing sphere shader experiment"></div>
+
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Matter experiment home">
+          <span class="wordmark-dot" aria-hidden="true"></span>
+          <span>MATTER</span>
+        </a>
+        <div class="edition">SHADER STUDY&nbsp;&nbsp;01</div>
+      </header>
+
+      <section class="intro" aria-label="Experiment description">
+        <p class="eyebrow">WIRE / VOLUME</p>
+        <h1>Between structure<br />and substance.</h1>
+        <p class="lede">A single surface moving from mathematical outline to luminous matter.</p>
+      </section>
+
+      <section class="controls" aria-label="Animation controls">
+        <button class="play-button" type="button" aria-label="Pause transition">
+          <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4.5 3.25h2v9.5h-2zM9.5 3.25h2v9.5h-2z" />
+          </svg>
+          <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m5 3 8 5-8 5z" />
+          </svg>
+        </button>
+        <span class="state-label">WIREFRAME</span>
+        <label class="scrubber">
+          <span class="sr-only">Transition progress</span>
+          <input type="range" min="0" max="1" step="0.001" value="0" />
+          <span class="track" aria-hidden="true"><span class="track-fill"></span><span class="thumb"></span></span>
+        </label>
+        <span class="state-label state-label-end">MATERIAL</span>
+        <output class="progress-output" aria-live="polite">000</output>
+        <button class="reset-button" type="button">RESET</button>
+      </section>
+
+      <div class="fallback" role="alert" hidden>
+        <p>WebGL is unavailable.</p>
+        <span>This experiment needs a browser with hardware-accelerated graphics.</span>
+      </div>
+    </main>
+  </body>
+</html>
